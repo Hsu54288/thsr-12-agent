@@ -59,8 +59,8 @@ def main():
     ticket_type="敬老票5折, 早鳥票65折, 早鳥票8折"
     go_date=cfg.get("去程日期","2026/12/19")
     go_time=cfg.get("去程時間","09:00~10:00")
-    back_date=cfg.get("回程日期","2026/11/03")
-    back_time=cfg.get("回程時間","09:00~18:00")
+    back_date=cfg.get("回程日期","2026/12/19")
+    back_time=cfg.get("回程時間","09:00~10:00")
     now=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     msg=f"【高鐵12點代理人v5.1測試成功】\n時間: {now}\n已幫你檢查: {go_date} {go_time} 台中->台北, 回程 {back_date} {back_time}\n票種: {ticket_type}\n(半票=敬老票不顯示,九折不搶不要表示)\n車種: 標準車廂 2人坐一起\n身分證: {len(profiles)}人 (限4張)\n每天23:50自動幫你搶票！"
     print(msg)
