@@ -57,8 +57,8 @@ def main():
     token=load_line_token()
     user_id="U7a7a47a9a5e589a09aecdd0d14a3defc"
     ticket_type="敬老票5折, 早鳥票65折, 早鳥票8折"
-    go_date=cfg.get("去程日期","2026/11/02")
-    go_time=cfg.get("去程時間","09:00~18:00")
+    go_date=cfg.get("去程日期","2026/12/19")
+    go_time=cfg.get("去程時間","09:00~10:00")
     back_date=cfg.get("回程日期","2026/11/03")
     back_time=cfg.get("回程時間","09:00~18:00")
     now=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
