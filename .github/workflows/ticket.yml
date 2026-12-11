@@ -1,4 +1,4 @@
-name: 12點代理人搶票 v5.1 手動版 (你按才跑)
+name: 12點代理人搶票 v6.0手動版 (你按才跑)
 
 on:
   workflow_dispatch:
