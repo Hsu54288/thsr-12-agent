@@ -68,7 +68,17 @@ def main():
     pickup = cfg.get("取票", "現金,7-11")
     back_date = cfg.get("回程日期", "")
     back_time = cfg.get("回程時間", "")
-
+    # 日期過了就停，不搶票，不傳 Line
+    try:
+        from datetime import timezone, timedelta
+        dates = [d for d in [go_date, back_date] if d]
+        last_date = max(datetime.strptime(d.replace("-", "/"), "%Y/%m/%d").date() for d in dates)
+        today_tw = datetime.now(timezone(timedelta(hours=8))).date()
+        if today_tw > last_date:
+            print("日期已過，停止搶票，不傳 Line")
+            return
+    except Exception as e:
+        print(f"日期檢查失敗: {e}")
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     if trip == "單程":
         trip_text = f"{from_st}->{to_st} {trip}"
